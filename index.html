@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стрит-фотопрогулки · Эвелина Бережная</title>
+<meta name="description" content="Стрит-фотопрогулки по выходным для любопытных. Гуляем по авторским маршрутам за лучшими кадрами — спокойный темп, камера или телефон.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#191717; --bg-2:#191717; --ink:#fff; --muted:#b2afaf; --line:#383838;
+    --maxw:1280px; --pad:40px; --content-gutter:clamp(20px, 5vw, 120px); --desktop-gutter:clamp(120px, 8.333vw, 220px); --section-space:96px;
+    --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    --serif:'Playfair Display',Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  em{font-family:var(--serif);font-style:italic;font-weight:600}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+  section{padding:var(--section-space) 0}
+  h1,h2{font-weight:600;line-height:1.06;letter-spacing:-.01em}
+  .h1{font-size:54px}
+  
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 28px;font:500 16px var(--sans);border:0;cursor:pointer;white-space:nowrap;transition:opacity .2s,background .2s,border-color .2s}
+  .btn--primary{background:#fff;color:#111}
+  .btn--primary:hover{opacity:.85}
+  .btn--ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+  .hero__text .btn--ghost{border-width:2px}
+  .how .btn--primary{background:transparent;color:#fff;border:1.5px solid #fff}
+  .btn--ghost:hover{border-color:#fff}
+  .lead{color:var(--muted)}
+  .hero{position:relative;min-height:820px;display:flex;flex-direction:column;background:#191717;overflow:hidden}
+  .hero__bg{position:absolute;inset:0 0 -2px;background:#191717 url('images/hero.jpg') center/cover no-repeat;z-index:0}
+  .hero__scrim{position:absolute;inset:0 0 -2px;z-index:1;background:linear-gradient(rgba(0,0,0,.10),rgba(0,0,0,.10)),linear-gradient(180deg,rgba(23,23,26,0) 83.17%,#17171a 100%)}
+  .hero__content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;min-height:820px;padding:0 80px 0 120px}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:40px 0 0;align-self:stretch}
+  .nav__brand{font-weight:600;font-size:17px;letter-spacing:.01em}
+  .nav__right{display:flex;align-items:center;gap:28px}
+  .nav__link{color:#fff;font-size:16px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+  
+  .hero__text{margin-top:154px;max-width:630px;text-align:left}
+  .hero__text .h1{margin-bottom:26px;line-height:1;letter-spacing:-2.16px}
+  
+  .hero__text .lead{color:#fff;font-size:22px;font-weight:600;max-width:560px}
+  .hero__text .btn{margin-top:26px}
+  .about{height:430px;display:flex;align-items:center;justify-content:center;text-align:left;padding:0}
+  .about__inner{width:100%;max-width:1200px;margin:0 auto}
+  
+  .about .h1{margin-bottom:26px;line-height:58px;letter-spacing:-4.32px;white-space:nowrap}
+  .about .lead{font-size:22px;line-height:1.2;font-weight:600;color:#fff}
+  .mobile-title-break,.mobile-copy-break{display:none}
+  .foot__meet{font-family:var(--sans);font-style:normal;font-weight:600}
+  .head{text-align:center;margin-bottom:48px}
+  .head .h1{margin-bottom:16px}
+  .head .lead{max-width:640px;margin:0 auto;font-size:22px;font-weight:600;color:var(--ink)}
+  .ph{background:linear-gradient(135deg,#2a2727,#1c1a1a);display:flex;align-items:center;justify-content:center;color:#7d7a7a;font-size:13px}
+  .organizer-gallery{height:1165px;padding:0;overflow:hidden;position:relative}
+  .organizer-gallery::before{content:"";position:absolute;z-index:10;top:0;left:45px;right:45px;height:4px;background:var(--bg);pointer-events:none}
+  .vgal{display:flex;gap:20px;height:1124px;overflow:hidden;padding:0 45px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 13%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 13%,#000 88%,transparent)}
+  .vcol{flex:1;overflow:hidden}
+  .vtrack{display:flex;flex-direction:column;gap:20px;animation:scrolly 42s linear infinite}
+  .vcol--rev .vtrack{animation-direction:reverse}
+  .vgal:hover .vtrack{animation-play-state:paused}
+  .vtile{width:100%;height:420px;flex:0 0 auto}
+  .vtile--wide{height:243px}
+  .vtile img,.htile img{display:block;width:100%;height:100%;object-fit:cover}
+  @keyframes scrolly{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+  
+  .hgal{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .htrack{display:flex;gap:20px;width:max-content;animation:scrollx 45s linear infinite}
+  .hgal:hover .htrack{animation-play-state:paused}
+  .htile{width:320px;height:400px;flex:0 0 auto}
+  @keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .how{display:grid;grid-template-columns:476px 487px;column-gap:180px;max-width:1200px;padding:0;margin:0 auto}
+  .how-section{height:859px;padding-top:180px}
+  .how__intro{font-size:22px;line-height:1.2;font-weight:600;color:var(--ink);margin:17px 0 49px;width:100%;max-width:500px}
+  .steps{display:flex;flex-direction:column}
+  .step{position:relative;padding-left:38px;padding-bottom:0;min-height:0}
+  .step:nth-child(1){height:259px}
+  .step:nth-child(2){height:228px}
+  .step:nth-child(3){height:87px}
+  .step:last-child{padding-bottom:0}
+  .step::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#fff;z-index:1}
+  .step:nth-child(2)::before{top:11px}
+  .step:nth-child(3)::before{top:53px}
+  .step:not(:last-child)::after{content:"";position:absolute;left:6px;top:23px;height:238px;width:2px;background:#fff}
+  .step:nth-child(2)::after{top:34px}
+  .step h3{font-size:22px;line-height:1.4;font-weight:600;margin-bottom:10px;max-width:356px}
+  .step:nth-child(2) h3,.step:nth-child(2) p{max-width:366px}
+  .step p{color:var(--muted);font-size:16px;line-height:1.4;max-width:356px}
+  .step:nth-child(3) h3,.step:nth-child(3) p{max-width:449px}
+  
+  
+  
+  .next{position:relative;text-align:center;overflow:hidden;height:713px;padding:0;display:flex;align-items:center;justify-content:center}
+  .next__line{position:absolute;top:151px;left:calc(50% - 1.111vw);width:min(2200px,86.111vw);height:auto;transform:translateX(-50%);pointer-events:none;opacity:.55}
+  .next__inner{position:relative;z-index:1;max-width:720px;margin:0 auto}
+  .next h2{white-space:nowrap;line-height:58px;letter-spacing:-4.32px}
+  .next h2 em{letter-spacing:-1.08px}
+  .next .lead{margin:14px auto 0;color:var(--muted)}
+  .next__date{font-size:22px;font-weight:700;margin:36px 0 30px}
+  .next__info{display:flex;width:min(570px,100%);gap:0;justify-content:space-between;flex-wrap:nowrap;margin:0 auto 26px}
+  .next__info div{text-align:left}
+  .next__info .k{font-size:13px;color:var(--muted)}
+  .next__info .v{font-size:22px;line-height:1.2;font-weight:600}
+  .next__inner>.btn{position:relative;top:12px}
+  
+  .participants{height:1354px;padding:0;position:relative;overflow:hidden}
+  .participants .head{position:absolute;top:89px;left:0;right:0;margin:0 auto}
+  .participants .head .h1{margin-bottom:22px}
+  .participants .head .lead{max-width:732px;font-size:22px;line-height:1.2}
+  .participants .hgal{position:absolute;left:43px;right:auto;top:338px;width:1900px;overflow:visible;mask:none;-webkit-mask-image:none}
+  .participant-rows{display:flex;flex-direction:column;gap:80px}
+  .participant-row{display:flex;gap:20px;width:max-content;animation:participant-scroll 55s linear infinite}
+  .participants:hover .participant-row{animation-play-state:paused}
+  @keyframes participant-scroll{to{transform:translateX(calc(-50% - 10px))}}
+  .htile{width:300px;height:400px;flex:0 0 auto;overflow:hidden}
+  .htile img{object-fit:cover}
+  .participants__cta{position:absolute;top:1276px;left:50%;transform:translateX(-50%)}
+  
+  .faq-section{min-height:860px;height:auto;padding:120px 0}
+  .faq{max-width:1200px;padding:0;margin:0 auto}
+  .faq__grid{display:grid;grid-template-columns:204px 674px;gap:262px}
+  details{border:0}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:32px 0;font-size:22px;line-height:1.2;font-weight:600}
+  summary::-webkit-details-marker{display:none}
+  summary .mark{font-size:30px;font-weight:400;line-height:1;flex:0 0 auto}
+  details[open] summary .mark .plus{display:none}
+  .mark .minus{display:none}
+  details[open] summary .mark .minus{display:inline}
+  .faq__a{color:#b2afaf;font-size:16px;line-height:1.5;padding:18px 0 0;max-width:674px}
+  details[open] summary{padding:0}
+  details[open] .faq__a{padding-bottom:0}
+  details[open]+details{margin-top:24px}
+  
+  
+  
+  
+  .foot{background:var(--bg-2);text-align:center;height:443px;padding:96px 0 0}
+  .foot .lead{margin:14px auto 0;color:var(--muted)}
+  .foot__btn{margin-top:26px}
+  .foot__meta{margin-top:104px;display:flex;gap:24px;justify-content:center;color:#8a8787;font-size:13px;flex-wrap:wrap}
+
+  /* Responsive layout adjustments */
+
+  /* Responsive rules: original cascade order preserved while consolidating them here. */
+  @media(max-width:720px){.h1{font-size:32px} section{padding:64px 0} :root{--pad:20px}}
+
+  @media(max-width:720px){.nav__link{display:inline} .hero__content{padding:0 20px} .how{padding:0 24px} .faq{padding:0 24px}}
+
+  @media (min-width:721px) and (max-width:1320px){.h1{font-size:48px}.hero__text{max-width:560px}.hero__text .h1{letter-spacing:-1.8px}}
+
+  @media (min-width:861px) and (max-width:1320px){.about__inner{max-width:1040px}}
+
+  @media(max-width:720px){.organizer-gallery{height:760px;padding-top:0}.vgal{height:740px;padding:0 16px}.vtile{height:260px}.vcol:nth-child(n+4){display:none}}
+
+  @media(max-width:1200px){.how{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:60px;padding:0 40px}}
+
+  @media (min-width:861px) and (max-width:1320px){.how{max-width:1040px;padding:0;column-gap:60px}}
+
+  @media(max-width:860px){.how{grid-template-columns:1fr;gap:40px;padding:0 24px}.how-section{height:auto;padding:80px 0}.step:nth-child(n){height:auto;min-height:0;padding-bottom:44px}.step:nth-child(3){padding-bottom:0}.step:nth-child(n)::before{top:5px}.step:nth-child(n)::after{top:12px;height:calc(100% - 12px)}}
+
+  @media(max-width:720px){.next h2{font-size:32px;line-height:1.1;letter-spacing:-.04em;white-space:normal}.next h2 em{letter-spacing:-.04em}.next__info{flex-wrap:wrap;justify-content:center;gap:20px}}
+
+  @media(max-width:860px){.participants{height:980px}.participants .head{top:60px;padding:0 20px}.participants .head .h1{font-size:32px;line-height:1.12}.participants .head .lead{font-size:16px}.participants .hgal{top:280px;left:16px}.participants__cta{top:900px}}
+
+  @media(max-width:860px){.faq-section{height:auto;padding:80px 0}.faq__grid{grid-template-columns:1fr;gap:24px;padding:0 24px}}
+
+  @media (min-width:861px) and (max-width:1320px){.faq{max-width:1040px;padding:0 80px 0 0}.faq__grid{grid-template-columns:204px minmax(0,1fr);gap:clamp(48px,8vw,82px);max-width:none;margin-left:0}.faq__a{max-width:100%}}
+
+  @media(max-width:860px){.about{padding:0 24px}.about__inner{max-width:none}}
+
+  @media(max-width:780px){.about .h1{font-size:clamp(30px,6vw,46px);line-height:1.1;letter-spacing:-.06em;white-space:normal}}
+
+  @media (min-width:861px) and (max-width:1200px){
+    .hero__content{padding-left:clamp(48px,8vw,96px);padding-right:clamp(40px,6vw,72px)}
+    .hero__text{margin-top:clamp(230px,30vh,270px)}
+    .about{padding:0 clamp(48px,8vw,96px) 0 clamp(48px,8vw,96px)}.about__inner{max-width:none}
+    .how{padding:0 clamp(48px,8vw,96px);column-gap:40px}
+    .faq{padding:0 clamp(48px,8vw,96px)}.faq__grid{grid-template-columns:minmax(190px,.65fr) minmax(0,1.35fr);gap:clamp(32px,5vw,56px)}
+    .faq__a{max-width:100%}
+    .next__inner{max-width:680px}
+  }
+
+  @media (max-width:860px){
+    .hero,.hero__content{min-height: min(820px,100svh);}
+    .hero__content{padding:0 28px}
+    .hero__bg{background-position:center top}
+    .nav{padding-top:24px;gap:16px;align-items:flex-start}
+    .nav__brand{font-size:14px;max-width:58%;line-height:1.35}
+    
+    .hero__text{margin-top:clamp(220px,34vh,300px);max-width:560px}
+    .hero__text .h1{font-size:clamp(34px,6vw,46px);letter-spacing:-.05em;line-height:1.03;margin-bottom:20px}
+    .hero__text .lead{font-size:18px;line-height:1.4}
+    .about{height:auto;min-height:300px;padding:64px 32px}
+    .about__inner{width:100%;max-width:none}
+    .about .h1{font-size:clamp(32px,5.6vw,46px);line-height:1.1;letter-spacing:-.05em;white-space:normal;margin-bottom:18px}
+    .about .lead{font-size:18px;line-height:1.4}
+    .organizer-gallery{height:760px}
+    .vgal{height:740px;padding:0 16px;gap:12px}
+    .how-section{height:auto;padding:80px 0}
+    .how{display:grid;grid-template-columns:1fr;gap:40px;padding:0 32px}
+    .how__intro{font-size:18px;line-height:1.4;margin:16px 0 28px}
+    .step:nth-child(n){height:auto;min-height:0;padding-bottom:32px}
+    .step:nth-child(3){padding-bottom:0}
+    .step:nth-child(n)::before{top:5px}
+    .step:nth-child(n)::after{top:12px;height:calc(100% - 12px)}
+    .next{height:auto;min-height:600px;padding:80px 24px}
+    .next__line{top:70px;width:110vw;left:50%;opacity:.25}
+    .next__inner{width:100%;max-width:600px}
+    .next h2{font-size:clamp(34px,6vw,46px);line-height:1.1;letter-spacing:-.05em;white-space:normal}
+    .next h2 em{letter-spacing:-.04em}
+    .next__info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;width:100%;margin:28px auto 24px}
+    .next__info .v{font-size:18px}
+    .next__inner>.btn{top:0}
+    .participants{height:980px}
+    .participants .head{top:54px;padding:0 24px}
+    .participants .head .h1{font-size:clamp(30px,5.4vw,42px);line-height:1.1;white-space:normal}
+    .participants .head .lead{font-size:16px;line-height:1.4}
+    .participants .hgal{top:270px;left:16px;width:1900px}
+    .participants__cta{top:auto;bottom:40px}
+    .faq-section{height:auto;min-height:0;padding:72px 0}
+    .faq{max-width:none;padding:0 32px}
+    .faq__grid{grid-template-columns:1fr;gap:28px}
+    .faq__grid>.h1{font-size:clamp(32px,5.6vw,46px)}
+    summary{font-size:18px;padding:24px 0}
+    .faq__a{font-size:16px;line-height:1.5;max-width:100%}
+    .foot{height:auto;min-height:400px;padding:72px 0 32px}
+    .foot .h1{font-size:clamp(32px,5.6vw,46px);line-height:1.1;white-space:normal}
+    .foot__meta{margin-top:72px}
+  }
+
+  @media (min-width:721px) and (max-width:860px){
+    .hero__content{padding-left:40px;padding-right:40px}
+    .hero__text{margin-top:clamp(230px,36vh,310px)}
+    .about{padding-left:40px;padding-right:40px}
+    .how{padding-left:40px;padding-right:40px}
+    .faq{padding-left:40px;padding-right:40px}
+  }
+
+  @media (max-width:430px){
+    :root{--pad:20px}
+    .nav__brand-separator{display:none}.nav__brand-name{display:block}
+    section{padding-left:0;padding-right:0}
+    .hero,.hero__content{min-height: min(760px,100svh)}
+    .hero__content{padding:0 20px}
+    .nav{padding-top:20px;align-items:center}
+    .nav__brand{font-size:12px;max-width:56%}
+    
+    .hero__text{margin-top:clamp(220px,34vh,270px)}
+    .hero__text .h1{font-size:clamp(27px,8vw,34px);letter-spacing:-.055em}
+    .hero__text .lead{font-size:16px;line-height:1.45}
+    .hero__text .btn{margin-top:22px}
+    .about{padding:56px 20px;min-height:280px}
+    .how{padding-left:20px;padding-right:20px}
+    .faq{padding-left:20px;padding-right:20px}
+    .about .h1{font-size:clamp(28px,8vw,34px)}
+    .about .lead{font-size:16px}
+    .vgal{padding:0 12px;gap:10px}
+    .vtile{height:220px}.vtile--wide{height:160px}
+    .how{padding:0 20px;gap:32px}
+    .how__intro{font-size:17px}
+    .step{padding-left:30px}
+    .step h3{font-size:18px;line-height:1.35}
+    .step p{font-size:15px;line-height:1.45}
+    .next{padding:72px 20px;min-height:0}
+    .next h2{font-size:30px}
+    .next__info{grid-template-columns:1fr 1fr;gap:20px 12px}
+    .next__info .v{font-size:16px}
+    .participants .head{padding:0 20px}
+    .participants .head .h1{font-size:30px}
+    .participants .head .lead{font-size:15px}
+    .participants .hgal{top:250px}
+    .faq{padding:0 20px}
+    .faq__grid>.h1{font-size:32px}
+    summary{font-size:16px;gap:12px}
+    summary .mark{font-size:24px}
+    .faq__a{font-size:15px}
+    .foot{padding:64px 20px 28px}
+    .foot .wrap{padding:0}
+    .foot .h1{font-size:30px}
+    .foot .lead{font-size:15px}
+    .foot__meta{gap:14px;margin-top:56px;font-size:12px}
+  }
+
+  @media (max-width:360px){
+    .nav__brand{max-width:52%;font-size:11px}
+    .hero__text .h1{font-size:27px}
+    .hero__text .lead{font-size:15px}
+    .about .h1{font-size:28px}
+    .next__info{grid-template-columns:1fr}
+    .participants .head .h1{font-size:28px}
+    .faq__grid>.h1{font-size:30px}
+  }
+
+  /* Fluid sizing: interpolate between device classes instead of jumping at each width. */
+  @media (min-width:1600px){
+    .participants-copy-break{display:none}
+    .participants .head .lead{white-space:nowrap}
+  }
+  @media (min-width:1500px){
+    .next{height:clamp(760px, 40vw, 1024px)}
+    .next__line{top:70px}
+  }
+  @media (min-width:1321px){
+    .hero__content{padding-left:var(--desktop-gutter)}
+    .about{justify-content:flex-start;padding-left:var(--desktop-gutter);padding-right:80px}
+    .about__inner{max-width:none;margin:0}
+  }
+  @media (min-width:861px) and (max-width:1200px){
+    :root{--content-gutter:clamp(48px, 8vw, 96px);--section-space:clamp(72px, 7.5vw, 96px)}
+    .hero__content{padding-left:var(--content-gutter)}
+    .about{padding-left:var(--content-gutter);padding-right:var(--content-gutter)}
+    .how{padding-left:var(--content-gutter);padding-right:var(--content-gutter)}
+    .faq{padding-left:var(--content-gutter);padding-right:var(--content-gutter)}
+    .step h3{font-size:clamp(18px, 1.8vw, 22px)}
+    .next__info .v{font-size:clamp(16px, 1.8vw, 18px)}
+  }
+  @media (min-width:431px) and (max-width:860px){
+    :root{--content-gutter:clamp(32px, 5.2vw, 40px);--section-space:clamp(64px, 9vw, 80px)}
+    .about,.how,.faq{padding-left:var(--content-gutter);padding-right:var(--content-gutter)}
+    .hero__content{padding-left:var(--content-gutter);padding-right:var(--content-gutter)}
+    .step h3{font-size:clamp(18px, 2.8vw, 22px)}
+    .step p{font-size:clamp(15px, 2.1vw, 16px)}
+    summary{font-size:clamp(16px, 2.35vw, 18px)}
+    .faq__a{font-size:16px}
+    .htile{width:clamp(260px, 39vw, 300px);height:clamp(340px, 52vw, 400px)}
+  }
+  @media (max-width:430px){
+    :root{--content-gutter:20px;--section-space:64px}
+    .vcol:nth-child(-n+2){display:none}
+    .vcol:nth-child(3),.vcol:nth-child(4){display:block}
+    .mobile-title-break{display:block}
+    .about,.how,.faq{padding-left:var(--content-gutter);padding-right:var(--content-gutter)}
+    .hero__content{padding-left:var(--content-gutter);padding-right:var(--content-gutter)}
+    .hero__text .h1,.about .h1,.next h2,.foot .h1{font-size:clamp(27px, 8vw, 34px)}
+    .step h3,summary{font-size:clamp(16px, 4.5vw, 18px)}
+    .htile{width:min(72vw, 300px);height:min(96vw, 400px)}
+  }
+
+  @media (max-width:860px){
+    /* Use the FAQ container as the only source of its horizontal inset. */
+    .faq__grid{padding-left:0;padding-right:0}
+    /* Keep the title-to-copy spacing consistent across these left-aligned sections. */
+    .about .h1{margin-bottom:20px;line-height:1.1}
+    .how>div:first-child>.h1{line-height:1.1}
+    .how{row-gap:0}
+    .how__intro{margin:20px 0 28px}
+    .how>.steps{margin-top:12px}
+    .how>div:first-child>.btn{margin-top:32px}
+    .participants .head .h1{margin-bottom:20px}
+    /* Keep the walk details centered as one group at every mobile/tablet width. */
+    .next__info{justify-content:center;text-align:center}
+    .next__info div{text-align:center}
+    /* Place the booking action after the vertical steps on narrow layouts. */
+    .how>div:first-child{display:contents}
+    .how>div:first-child>.h1{order:1}
+    .how>div:first-child>.how__intro{order:2}
+    .how>.steps{order:3}
+    .how>div:first-child>.btn{order:4;justify-self:start;margin-top:32px}
+    /* Let both participant photo rows and the CTA take their natural space. */
+    .participants{height:auto;min-height:0;padding:60px 0 40px;overflow:hidden}
+    .participants .head{position:relative;inset:auto;margin:0 auto 40px;padding:0 24px}
+    .participants .hgal{position:relative;inset:auto;width:100%;height:auto;overflow:hidden}
+    .participant-rows{gap:20px}
+    .htile{width:min(72vw,300px);height:min(96vw,400px)}
+    .participants__cta{position:relative;top:auto;left:auto;bottom:auto;transform:none;display:flex;width:max-content;margin:36px auto 0}
+  }
+  @media (max-width:860px){
+    .mobile-copy-break{display:block}
+    .how__intro{margin-left:auto;margin-right:auto}
+    .participants .head .lead{font-size:clamp(16px, 2.35vw, 18px)}
+  }
+  @media (max-width:430px){
+    .hero__text .lead,.about .lead,.how__intro,.participants .head .lead,.next .lead,.foot .lead{font-size:16px}
+  }
+  @media (max-width:430px){
+    .mobile-copy-break{display:none}
+  }
+  @media (min-width:769px){
+    .hero__text .btn{padding-inline:24px}
+  }
+  @media (max-width:768px){
+    .btn{
+      height:clamp(40px, 5.75vw, 44px);
+      padding-inline:clamp(14px, 3.125vw, 24px);
+      font-size:clamp(14px, 2.08vw, 16px);
+    }
+  }
+  @media (min-width:431px) and (max-width:912px){
+    .vcol:first-child{display:none}
+    .vcol:nth-child(n+2){display:block}
+  }
+  @media (max-width:860px){
+    .how{text-align:center}
+    .how>div:first-child>.h1,.how__intro{text-align:center}
+    .how>.steps{width:min(100%, 520px);margin-left:auto;margin-right:auto;text-align:left}
+    .how>div:first-child>.btn{justify-self:center}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__scrim"></div>
+  <div class="hero__content">
+    <nav class="nav">
+      <div class="nav__brand">Москва · 2027<span class="nav__brand-separator"> · </span><span class="nav__brand-name">Эвелина Бережная</span></div>
+      <div class="nav__right">
+        <a class="btn btn--primary" href="https://t.me/eveberezhnaya" target="_blank" rel="noopener">Записаться</a>
+      </div>
+    </nav>
+    <div class="hero__text">
+      <h1 class="h1">Стрит-фотопрогулки<br><em>для любопытных</em></h1>
+      <p class="lead">Гуляем по авторским маршрутам за лучшими кадрами — спокойный темп, камера или телефон.</p>
+      <a class="btn btn--ghost" href="https://t.me/streetphtgr/42" target="_blank" rel="noopener">Смотреть прогулки</a>
+    </div>
+  </div>
+</header>
+<section id="next" class="next">
+  <svg class="next__line" viewBox="0 0 1240 506" fill="none" stroke="#898989" stroke-width="4" stroke-linecap="round" stroke-dasharray="16 10 2 10">
+    <circle cx="16" cy="426" r="6" fill="#b8b8b8" stroke="none"/>
+    <path d="M 16 426 C 66 282 160 258 252 300 C 342 341 400 392 480 356 C 560 320 584 207 676 188 C 760 171 800 226 858 183 C 914 142 914 35 984 28 C 1042 22 1074 88 1120 112 C 1162 134 1190 116 1212 75"/>
+    <circle cx="1212" cy="75" r="6" fill="#b8b8b8" stroke="none"/>
+  </svg>
+  <div class="wrap next__inner">
+    <h2 class="h1">Ближайшая <em>фотопрогулка</em></h2>
+    <p class="lead">Пойдём гулять по городу вместе — опыт не нужен, только любопытство.</p>
+    <div class="next__date" id="next-date">—</div>
+    <div class="next__info">
+      <div><div class="k">📍 Район</div><div class="v">Москва Центр, ~5 км</div></div>
+      <div><div class="k">⏱ Длительность</div><div class="v">1–2 часа</div></div>
+      <div><div class="k">👥 Мест</div><div class="v">до 12</div></div>
+      <div><div class="k">💸 Участие</div><div class="v">700 руб.</div></div>
+    </div>
+    <a class="btn btn--primary" href="https://t.me/eveberezhnaya" target="_blank" rel="noopener">Записаться</a>
+  </div>
+</section>
+<section class="about" style="background:#191717">
+  <div class="about__inner">
+    <h2 class="h1">Примеры кадров <br class="mobile-title-break"><em>от организатора</em></h2>
+    <p class="lead">Снимки с моих стрит прогулок, где каждое<br class="mobile-copy-break"> фото — это чистое удовольствие от процесса.</p>
+  </div>
+</section>
+<section id="gallery" class="organizer-gallery" style="background:#191717">
+  <div class="vgal" id="vgal"></div>
+</section>
+<section class="how-section" style="background:var(--bg-2)">
+  <div class="how">
+    <div>
+      <h2 class="h1">Как <em>это устроено</em></h2>
+      <p class="how__intro">Приходи на точку сбора группы и присоединяйся к прогулке.</p>
+      <a class="btn btn--primary" href="https://t.me/eveberezhnaya" target="_blank" rel="noopener">Записаться</a>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Встречаемся с участниками</h3><p>Собираемся в условленной точке в городе, знакомимся и осваиваемся.</p></div>
+      <div class="step"><h3>Гуляем и снимаем 1,5–2 часа</h3><p>Ищем интересные моменты, фотографируем город, людей, детали и всё, что цепляет взгляд.</p></div>
+      <div class="step"><h3>Обмениваемся опытом в кафе</h3><p>После прогулки идём пить чай или кофе, хвалим друг друга и болтаем. Все твои кадры остаются у тебя.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="participants">
+  <div class="head">
+    <h2 class="h1">Фотографии участников<br><em>прошедших прогулок</em></h2>
+    <p class="lead" style="max-width:780px">Живые снимки с предыдущих <br class="participants-copy-break">прогулок из разных городов и стран.</p>
+  </div>
+  <div class="hgal" id="hgal"></div>
+  <a class="btn btn--ghost participants__cta" href="https://t.me/streetphtgr/140" target="_blank" rel="noopener">Ещё кадры</a>
+</section>
+<section class="faq-section" style="background:var(--bg-2)">
+  <div class="faq">
+    <div class="faq__grid">
+      <h2 class="h1">Частые <em>вопросы</em></h2>
+      <div id="faq-list"></div>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="h1"><span style="font-family:var(--sans);font-weight:600">Давай</span> <span class="foot__meet">встретимся</span> <br class="mobile-title-break"><em>в городе</em></h2>
+    <p class="lead">Напиши мне в Telegram — расскажу подробнее о ближайшей прогулке.</p>
+    <a class="btn btn--primary foot__btn" href="https://t.me/eveberezhnaya" target="_blank" rel="noopener">Написать</a>
+    <div class="foot__meta">
+      <span>© 2027 Эвелина Бережная</span>
+      <a href="https://t.me/streetphtgr">Telegram</a>
+      <a href="tel:+79198835247">+7 919 883-52-47</a>
+    </div>
+  </div>
+</footer>
+<script>
+  (function(){
+    var now=new Date(), y=now.getFullYear(), m=now.getMonth()+1;
+    if(m>11){m=0;y++;}
+    var d=new Date(y,m,1); d.setDate(1+((6-d.getDay()+7)%7));
+    var s=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+    document.getElementById('next-date').textContent=s.charAt(0).toUpperCase()+s.slice(1)+' · 12:00';
+  })();
+  (function(){
+    var gal=document.getElementById('vgal');
+    var cols=[['g1.jpg','g2.jpg','g3.jpg'],['g4.jpg','g5.jpg','g6.jpg'],['g7.jpg','g8.jpg','g9.jpg'],['g10.jpg','g11.jpg','g12.jpg']];
+    for(var c=0;c<cols.length;c++){
+      var col=document.createElement('div'); col.className='vcol'+(c%2?' vcol--rev':'');
+      var track=document.createElement('div'); track.className='vtrack';
+      var set=cols[c];
+      set.concat(set).forEach(function(src){var t=document.createElement('div');t.className='vtile'+(['g2.jpg','g5.jpg','g8.jpg','g11.jpg'].indexOf(src)>=0?' vtile--wide':'');var img=document.createElement('img');img.src='images/'+src;img.alt='Кадр с фотопрогулки';img.loading='lazy';t.appendChild(img);track.appendChild(t);});
+      col.appendChild(track); gal.appendChild(col);
+    }
+  })();
+  (function(){
+    var gal=document.getElementById('hgal');
+    var rows=[['p1.jpg','p4.jpg','p2.jpg','p6.jpg','p3.jpg','p5.jpg'],['p7.jpg','p8.jpg','p13-cropped.jpg','p10.jpg','p11.jpg','p12.jpg']];
+    var track=document.createElement('div'); track.className='participant-rows';
+    rows.forEach(function(photos){var row=document.createElement('div');row.className='participant-row';photos.concat(photos).forEach(function(src){var t=document.createElement('div');t.className='htile';var img=document.createElement('img');img.src='images/'+src;img.alt='Фотография участника прогулки';img.loading='lazy';t.appendChild(img);row.appendChild(t);});track.appendChild(row);});
+    gal.appendChild(track);
+  })();
+  var faqs=[
+    ['С собой брать профессиональную камеру или только телефон?','Бери любую технику, с которой тебе удобно и комфортно.'],
+    ['Я новичок в стрит фото — как поучаствовать?','Приходи, я расскажу известные мне приёмы для начинающих.'],
+    ['А если мне неловко снимать незнакомцев на улице?','В стрит жанре фотографировать незнакомцев обычная ситуация, и еще ты можешь снимать здания, вывески, архитектуру и тд.'],
+    ['Что если пойдёт дождь?','Если в запланированную дату погода испортится, мы перенесём прогулку на ближайший подходящий день в следующие выходные.'],
+    ['Как записаться?','Напиши мне в Telegram — пришлю точку встречи и детали ближайшей прогулки.'],
+    ['Сколько человек на прогулке?','Группы от 2 до 12 человек. Приходи один/одна или с друзьями.']
+  ];
+  var list=document.getElementById('faq-list');
+  faqs.forEach(function(q,i){var d=document.createElement('details');if(i===0)d.open=true;d.innerHTML='<summary>'+q[0]+'<span class="mark"><span class="plus">+</span><span class="minus">−</span></span></summary><div class="faq__a">'+q[1]+'</div>';d.addEventListener('toggle',function(){if(this.open)list.querySelectorAll('details[open]').forEach(function(other){if(other!==this)other.open=false;},this);});list.appendChild(d);});
+  (function(){
+    document.querySelectorAll('.head .lead, .how__intro, .faq__a, .hero__text .lead, summary').forEach(function(el){
+      for(var i=0;i<2;i++) el.innerHTML=el.innerHTML.replace(/(^|\s|>)([а-яёА-ЯЁ]{1,2})\s+/g,function(m,a,b){return a+b+String.fromCharCode(160);});
+    });
+  })();
+</script>
+</body>
+</html>
